@@ -1,0 +1,11 @@
+# Секреты
+.env
+
+# Node.js
+node_modules/
+
+# База данных с заказами
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

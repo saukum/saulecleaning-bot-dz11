@@ -1,0 +1,21 @@
+{
+  "name": "chistodom-bot",
+  "version": "1.0.0",
+  "description": "Telegram-бот клининговой компании «ЧистоДом» на Node.js (grammY + OpenRouter)",
+  "type": "module",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "prompt": "node ai.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@grammyjs/runner": "^2.0.3",
+    "dotenv": "^18.0.10",
+    "grammy": "^1.48.0",
+    "openai": "^7.64.0"
+  }
+}
