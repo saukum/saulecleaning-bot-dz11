@@ -5,6 +5,10 @@ import { findDates, isPriceQuestion } from "./facts.js";
 
 const normalize = (text) => String(text ?? "").toLowerCase().replaceAll("ё", "е");
 
+// жалоба: недовольство, плохая уборка, порча или пропажа вещей, переделка и возврат денег
+const COMPLAINT_RE =
+  /жалоб|жалу(?:юсь|емся)|пожаловат|претензи|недовол|не\s+(?:довол|понравил)|некачествен|безобрази|плохо\s+(?:\p{L}+\s+)?(?:убра|помыл|вымыл|отмыл|почистил|сделал)|(?:убрали|убрано|помыли|вымыли|почистили|сделали)\s+(?:\p{L}+\s+)?плохо|(?<!\p{L})не\s+(?:убрали|помыли|вымыли|отмыли|почистили|доделали)|разби(?:л|т)|сломал|испорти|поцарапа|повредил|пропал(?:а|и|о)?(?!\p{L})|украл|передела|возврат|верните\s+деньги|complain|refund/u;
+
 // перенос, отмена, опоздание
 const CHANGE_RE = /перенос|перенес|переназнач|перезапис|отмен(?!н)|опазд|опозд|задержива|reschedul|cancel/u;
 
@@ -38,6 +42,7 @@ export function classifyMessage(text, { inDraft = false, isOrder = false } = {})
   const t = normalize(text);
   const hasDigits = /\d/.test(t);
 
+  if (COMPLAINT_RE.test(t)) return on("жалоба");
   if (CHANGE_RE.test(t)) return on("перенос / отмена");
   if (AREA_RE.test(t) || isPriceQuestion(t.replace(NOT_MONEY_RE, " "))) return on("расчёт цены");
   if (isOrder || ORDER_RE.test(t)) return on("бронь / заказ");
